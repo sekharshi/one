@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<script>document.documentElement.dataset.theme=localStorage.getItem('nx_theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>NexusShop — Modern E-Commerce</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -219,6 +220,21 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
 #mobileMenu .search-wrap{display:flex;margin-bottom:10px}
 #mobileMenu a{display:block;padding:10px 6px;color:var(--muted)}
 @media(max-width:520px){.p-grid{grid-template-columns:1fr 1fr;gap:12px}.p-body{padding:12px}.two{grid-template-columns:1fr}}
+
+/* ===== Light theme ===== */
+[data-theme=light]{--bg:#f6f6fb;--bg2:#ffffff;--card:rgba(255,255,255,.75);--card-b:rgba(20,20,50,.10);--text:#16162a;--muted:#5f5f78;--accent:#6a45ff;--accent2:#00a894;--warn:#e0a400}
+[data-theme=light] body{background-image:radial-gradient(circle at 10% 0%,rgba(124,92,255,.12),transparent 40%),radial-gradient(circle at 90% 30%,rgba(0,224,198,.10),transparent 40%)}
+[data-theme=light] header{background:rgba(255,255,255,.8)}
+[data-theme=light] .p-float button,[data-theme=light] .modal-close{background:rgba(255,255,255,.85)}
+[data-theme=light] .toast{background:rgba(255,255,255,.97);box-shadow:0 10px 30px rgba(20,20,50,.15)}
+[data-theme=light] .t-card p{color:var(--muted)}
+[data-theme=light] .overlay{background:rgba(20,20,50,.35)}
+[data-theme=light] .p-card:hover{box-shadow:0 18px 40px rgba(20,20,50,.12)}
+[data-theme=light] .icon-btn:hover,[data-theme=light] .main-nav a:hover,[data-theme=light] .btn-outline:hover{color:var(--text)}
+[data-theme=light] .hero::before{opacity:.15}
+[data-theme=light] .wt{color:var(--text)!important}
+body,header,.glass,.drawer,.modal-box,.toast{transition:background-color .3s,border-color .3s,color .3s}
+#themeBtn i{transition:transform .4s}#themeBtn:hover i{transform:rotate(25deg)}
 </style>
 </head>
 <body>
@@ -234,6 +250,7 @@ footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:
     </ul></nav>
     <div class="search-wrap glass"><i class="fas fa-search"></i><input id="searchInput" type="search" placeholder="Search products…" aria-label="Search products"></div>
     <div class="actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle light/dark"><i class="fas fa-sun"></i></button>
       <button class="icon-btn" id="wishBtn" aria-label="Wishlist"><i class="far fa-heart"></i><span class="badge-count" id="wishCount">0</span></button>
       <button class="icon-btn" id="cartBtn" aria-label="Cart"><i class="fas fa-bag-shopping"></i><span class="badge-count" id="cartCount">0</span></button>
       <button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
@@ -463,7 +480,7 @@ function renderCart(){
       <b>${money(i.qty*i.price)}</b></div>`}).join('');
   const t=totals(),left=Math.max(0,FREE_SHIP-t.sub);
   $('#cartFoot').innerHTML=`
-    <div style="font-size:13px" class="muted">${left?`Add <b style="color:#fff">${money(left)}</b> more for free shipping`:'🎉 You get <b style="color:#fff">free shipping</b>!'}</div>
+    <div style="font-size:13px" class="muted">${left?`Add <b class="wt" style="color:#fff">${money(left)}</b> more for free shipping`:'🎉 You get <b class="wt" style="color:#fff">free shipping</b>!'}</div>
     <div class="free-bar"><div style="width:${Math.min(100,t.sub/FREE_SHIP*100)}%"></div></div>
     <div class="row"><span class="muted">Subtotal</span><span>${money(t.sub)}</span></div>
     <div class="row"><span class="muted">Shipping</span><span>${t.ship?money(t.ship):'Free'}</span></div>
@@ -565,7 +582,7 @@ function checkout(){
     const orderId='NX'+Date.now().toString().slice(-8),name=esc(e.target.name.value.split(' ')[0]);
     cart=[];save();updateCounts();renderCart();
     $('#modalContent').innerHTML=`<div class="success"><i class="fas fa-circle-check"></i>
-      <h2>Thank you, ${name}!</h2><p class="muted" style="margin:10px 0 6px">Your order <b style="color:#fff">#${orderId}</b> has been placed.</p>
+      <h2>Thank you, ${name}!</h2><p class="muted" style="margin:10px 0 6px">Your order <b class="wt" style="color:#fff">#${orderId}</b> has been placed.</p>
       <p class="muted">A confirmation will be sent to your email.</p><br><button class="btn btn-primary" data-close>Continue shopping</button></div>`;
     toast('Order placed successfully 🎉');
   };
@@ -619,6 +636,12 @@ $('#newsForm').onsubmit=e=>{e.preventDefault();const v=$('#newsEmail').value.tri
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){toast('Please enter a valid email','warn');return}
   $('#newsEmail').value='';toast('🎉 Subscribed! Check your inbox for 10% off')};
 $('#year').textContent=new Date().getFullYear();
+
+/* ================= THEME ================= */
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('nx_theme',t);
+  $('#themeBtn').innerHTML=`<i class="fas ${t==='dark'?'fa-sun':'fa-moon'}"></i>`}
+setTheme(document.documentElement.dataset.theme);
+$('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';setTheme(t);toast(t==='dark'?'🌙 Dark mode on':'☀️ Light mode on')};
 
 /* ================= INIT ================= */
 renderCategories();renderProducts();renderTestimonials();updateCounts();dealTimer();
