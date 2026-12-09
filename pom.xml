@@ -4,3 +4,7 @@ public class Main {
         System.out.println("Hello, World!");
     }
 }
+• Class Declaration (public class Main). Every Java application starts inside a class, and the file name must match this name (Main.java).
+• Main Method (public static void main(String[] args)). This is the entry point where the Java Virtual Machine (JVM) starts running your code.
+• Output (System.out.println(...)). Prints text to the console and moves the cursor to a new line.
+• Semicolons (;). Every
