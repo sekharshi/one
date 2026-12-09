@@ -1,7 +1,5 @@
-java
-public class Main {
-    public static void main(String[] args) {
-        System.out.println("Hello, World!");
-    }
-}
-• Class Declaration (public class Main). Every Java application starts inside a class, and the file name must match this name (Main.java).
+cd /opt
+sudo wget https://dlcdn.apache.org/maven/maven-3/3.9.11/binaries/apache-maven-3.9.11-bin.tar.gz
+sudo tar -xzf apache-maven-3.9.11-bin.tar.gz
+sudo ln -s /opt/apache-maven-3.9.11 /opt/maven
+/opt/maven/bin/mvn -version
