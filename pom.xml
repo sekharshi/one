@@ -1,62 +1,103 @@
-pipeline {
-    agent any
+<?xml version="1.0" encoding="UTF-8"?>
 
-    tools {
-        maven 'maven'          // name set in Manage Jenkins > Tools > Maven installations
-    }
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
-    environment {
-        TOMCAT_HOME = '/opt/apache-tomcat-11.0.30'   // change to your Tomcat folder
-        APP_NAME    = 'sekhargowd'
-        APP_URL     = 'http://98.92.44.92:8080'      // change 8080 to your Tomcat port
-    }
+    <modelVersion>4.0.0</modelVersion>
 
-    stages {
-        stage('Checkout') {
-            steps {
-                git branch: 'master', url: 'https://github.com/sekharshi/one.git'
-            }
-        }
+    <groupId>in.javahome</groupId>
+    <artifactId>myweb</artifactId>
+    <version>8.8.6</version>
+    <packaging>war</packaging>
 
-        stage('Build') {
-            steps {
-                sh 'mvn clean package'
-            }
-        }
+    <name>Java Home myweb</name>
+    <url>https://maven.apache.org</url>
 
-        stage('Archive') {
-            steps {
-                archiveArtifacts artifacts: "target/${APP_NAME}.war", fingerprint: true
-            }
-        }
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        stage('Deploy to Tomcat') {
-            steps {
-                sh """
-                    rm -rf ${TOMCAT_HOME}/webapps/${APP_NAME} ${TOMCAT_HOME}/webapps/${APP_NAME}.war
-                    cp target/${APP_NAME}.war ${TOMCAT_HOME}/webapps/
-                """
-            }
-        }
+        <!-- Build old application code using Java 8 compatibility -->
+        <maven.compiler.release>8</maven.compiler.release>
 
-        stage('Check site') {
-            steps {
-                sh """
-                    for i in 1 2 3 4 5 6; do
-                        if curl -sf ${APP_URL}/${APP_NAME}/ > /dev/null; then
-                            echo "Site is up: ${APP_URL}/${APP_NAME}/"
-                            exit 0
-                        fi
-                        echo "Waiting for Tomcat to deploy..."; sleep 5
-                    done
-                    echo "Site did not respond"; exit 1
-                """
-            }
-        }
-    }
+        <docker.image.prefix>kammana</docker.image.prefix>
+        <sonar.host.url>http://18.181.164.81:9000</sonar.host.url>
+    </properties>
 
-    post {
-        success { echo "SUCCESS: open ${APP_URL}/${APP_NAME}/" }
-        failure { echo 'FAILED: check the stage that turned red above.' }
-    }
-}
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <repositories>
+             <repository>
+                    <id>flm-feed</id>
+                    <url>https://pkgs.dev.azure.com/afsanabegummd00/MyFirstProject/_packaging/flm-feed/maven/v1</url>
+                    <releases>
+                      <enabled>true</enabled>
+                      </releases>
+                      <snapshots>
+                               <enabled>true</enabled>
+                      </snapshots>
+              </repository>
+    </repositories>
+
+    <distributionManagement>
+            <repository>
+  <id>flm-feed</id>
+  <url>https://pkgs.dev.azure.com/afsanabegummd00/MyFirstProject/_packaging/flm-feed/maven/v1</url>
+  <releases>
+    <enabled>true</enabled>
+  </releases>
+  <snapshots>
+    <enabled>true</enabled>
+  </snapshots>
+</repository>
+        <snapshotRepository>
+            <id>nexusRepo</id>
+            <url>http://34.208.218.12:8081/repository/sample-snapshots/</url>
+        </snapshotRepository>
+    </distributionManagement>
+
+    <build>
+        <finalName>myweb</finalName>
+
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <release>8</release>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
