@@ -93,6 +93,8 @@ header{position:sticky;top:0;z-index:100;background:rgba(11,11,20,.75);backdrop-
 .chip{padding:6px 12px;border-radius:999px;font-size:13px;border:1px solid var(--card-b);background:var(--card);color:var(--muted)}
 .chip.on{border-color:var(--accent);color:#fff;background:rgba(124,92,255,.18)}
 
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{cursor:pointer;transition:var(--t)}.chip:hover{border-color:var(--accent);color:var(--text)}
 /* Products */
 .p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .p-card{border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:var(--t);animation:fade .4s both}
@@ -267,7 +269,7 @@ body,header,.glass,.drawer,.modal-box,.toast{transition:background-color .3s,bor
     <div>
       <span class="pill"><i class="fas fa-sparkles fa-star"></i> New season · up to 40% off</span>
       <h1>Groceries, home & tech — <span class="grad-text">everything you need</span>, delivered.</h1>
-      <p>Fresh produce, daily staples, home essentials, personal care and the latest gadgets, all in one place. Free delivery on orders over $50.</p>
+      <p>Fresh produce, daily staples, home essentials, personal care and the latest gadgets, all in one place. Free delivery on orders over ₹499.</p>
       <div class="cta">
         <a href="#products" class="btn btn-primary">Shop now <i class="fas fa-arrow-right"></i></a>
         <a href="#deals" class="btn btn-outline">Explore deals</a>
@@ -289,8 +291,8 @@ body,header,.glass,.drawer,.modal-box,.toast{transition:background-color .3s,bor
     <div class="section-head"><div><h2>All products</h2><p id="resultInfo">Handpicked for you</p></div></div>
     <div class="toolbar glass">
       <select id="catSelect" aria-label="Category"><option value="all">All categories</option></select>
-      <label>Max price <input type="range" id="priceRange" min="50" max="2500" step="50" value="2500"><b id="priceVal">$2500</b></label>
-      <button class="chip" data-cat="Fruits & Vegetables">🥦 Fresh</button><button class="chip" data-cat="Home Essentials">🏠 Home</button><button class="chip" id="saleChip"><i class="fas fa-tag"></i> On sale</button>
+      <label>Max price <input type="range" id="priceRange" min="100" max="210000" step="100" value="210000"><b id="priceVal">₹210,000</b></label>
+      <div class="chips"><button class="chip qc" data-cat="Fruits & Vegetables">🥦 Fresh</button><button class="chip qc" data-cat="Dairy & Bakery">🥛 Dairy</button><button class="chip qc" data-cat="Staples & Pantry">🌾 Staples</button><button class="chip qc" data-cat="Snacks">🍪 Snacks</button><button class="chip qc" data-cat="Home Essentials">🏠 Home</button><button class="chip qc" data-cat="Cleaning">🧽 Cleaning</button><button class="chip qc" data-cat="Personal Care">🧴 Care</button><button class="chip qc" data-cat="Gadgets">🎧 Tech</button></div><button class="chip" id="saleChip"><i class="fas fa-tag"></i> On sale</button>
       <div class="spacer"></div>
       <select id="sortSelect" aria-label="Sort">
         <option value="featured">Sort: Featured</option>
@@ -309,7 +311,7 @@ body,header,.glass,.drawer,.modal-box,.toast{transition:background-color .3s,bor
       <div style="position:relative">
         <span class="pill"><i class="fas fa-fire"></i> Deal of the day</span>
         <h2 style="font-size:36px">Sony WH-1000XM5</h2>
-        <p class="muted" style="margin-top:8px">Industry-leading noise cancellation. Today only at <b class="grad-text" style="font-size:20px">$299</b> <span class="old">$399</span></p>
+        <p class="muted" style="margin-top:8px">Industry-leading noise cancellation. Today only at <b class="grad-text" style="font-size:20px">₹24,999</b> <span class="old">₹33,999</span></p>
         <div class="timer">
           <div class="glass"><b id="dH">00</b><small>Hours</small></div>
           <div class="glass"><b id="dM">00</b><small>Mins</small></div>
@@ -371,60 +373,60 @@ const CATEGORIES=[
   {name:'Smartphones',icon:'fa-mobile-screen'},{name:'Laptops',icon:'fa-laptop'},{name:'Gadgets',icon:'fa-headphones'},
   {name:'Clothing',icon:'fa-shirt'},{name:'Footwear',icon:'fa-shoe-prints'},{name:'Accessories',icon:'fa-clock'}];
 const PRODUCTS=[
-  {id:1,title:'iPhone 14 Pro Max',price:1099,oldPrice:1199,rating:5,reviews:128,badge:'New',category:'Smartphones',img:'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=600&q=80',desc:'6.7" Super Retina XDR display, A16 Bionic chip and a 48MP pro camera system.'},
-  {id:2,title:'MacBook Pro 14"',price:1999,rating:4,reviews:86,badge:'',category:'Laptops',img:'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=600&q=80',desc:'Pro performance with all-day battery life and a stunning Liquid Retina XDR display.'},
-  {id:3,title:'Apple Watch Series 8',price:349,oldPrice:399,rating:5,reviews:214,badge:'Sale',category:'Accessories',img:'https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?auto=format&fit=crop&w=600&q=80',desc:'Advanced health sensors, crash detection and an always-on display.'},
-  {id:4,title:'Nike Air Max 270',price:150,rating:4,reviews:53,badge:'',category:'Footwear',img:'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80',desc:'Lightweight comfort with Nike\'s biggest heel Air unit yet.'},
-  {id:5,title:'Sony A7 IV Camera',price:2499,rating:5,reviews:42,badge:'New',category:'Gadgets',img:'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80',desc:'33MP full-frame sensor, 4K 60p video and real-time eye autofocus.'},
-  {id:6,title:'Chanel No. 5',price:120,rating:5,reviews:189,badge:'',category:'Accessories',img:'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=600&q=80',desc:'The timeless floral-aldehyde fragrance, 100ml eau de parfum.'},
-  {id:7,title:'Travel Backpack',price:79,oldPrice:99,rating:4,reviews:67,badge:'Sale',category:'Accessories',img:'https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=600&q=80',desc:'Water-resistant 30L backpack with a padded laptop sleeve.'},
-  {id:8,title:'Sony WH-1000XM5',price:399,rating:5,reviews:156,badge:'',category:'Gadgets',img:'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=80',desc:'Industry-leading noise cancellation with 30-hour battery life.'},
-  {id:9,title:'Fresh Bananas',unit:'1 dozen',price:1.99,oldPrice:2.49,rating:5,reviews:312,badge:'Sale',category:'Fruits & Vegetables',img:'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80',desc:'Naturally ripened, sweet bananas, rich in potassium.'},
-  {id:10,title:'Red Apples',unit:'1 kg',price:3.99,rating:4,reviews:198,badge:'Fresh',category:'Fruits & Vegetables',img:'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80',desc:'Crisp, juicy apples picked fresh from the orchard.'},
-  {id:11,title:'Fresh Vegetable Box',unit:'5 kg mix',price:14.99,oldPrice:18.99,rating:5,reviews:141,badge:'Sale',category:'Fruits & Vegetables',img:'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80',desc:'Seasonal vegetables: tomatoes, peppers, greens and more.'},
-  {id:12,title:'Full Cream Milk',unit:'1 L',price:1.49,rating:5,reviews:420,badge:'Fresh',category:'Dairy & Bakery',img:'https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80',desc:'Fresh, pasteurised full cream milk.'},
-  {id:13,title:'Farm Fresh Eggs',unit:'12 pcs',price:3.49,rating:5,reviews:276,badge:'Fresh',category:'Dairy & Bakery',img:'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80',desc:'Free-range eggs, high in protein.'},
-  {id:14,title:'Artisan Bread',unit:'400 g',price:2.99,rating:4,reviews:133,badge:'Fresh',category:'Dairy & Bakery',img:'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80',desc:'Freshly baked sourdough loaf, baked daily.'},
-  {id:15,title:'Basmati Rice',unit:'5 kg',price:11.99,oldPrice:14.99,rating:5,reviews:389,badge:'Sale',category:'Staples & Pantry',img:'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80',desc:'Long-grain aged basmati rice, aromatic and fluffy.'},
-  {id:16,title:'Extra Virgin Olive Oil',unit:'1 L',price:9.99,rating:4,reviews:167,badge:'',category:'Staples & Pantry',img:'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80',desc:'Cold-pressed olive oil for cooking and salads.'},
-  {id:17,title:'Pure Organic Honey',unit:'500 g',price:6.99,rating:5,reviews:154,badge:'',category:'Staples & Pantry',img:'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80',desc:'Raw, unprocessed organic honey.'},
-  {id:18,title:'Arabica Coffee Beans',unit:'500 g',price:12.99,oldPrice:15.99,rating:5,reviews:231,badge:'Sale',category:'Beverages',img:'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80',desc:'Medium-roast, single-origin Arabica beans.'},
-  {id:19,title:'Green Tea',unit:'100 bags',price:5.49,rating:4,reviews:118,badge:'',category:'Beverages',img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80',desc:'Antioxidant-rich green tea for everyday wellness.'},
-  {id:20,title:'Assorted Cookies',unit:'400 g',price:3.99,rating:4,reviews:96,badge:'',category:'Snacks',img:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80',desc:'Crunchy butter and chocolate-chip cookies.'},
-  {id:21,title:'Mixed Dry Fruits',unit:'500 g',price:10.99,oldPrice:12.99,rating:5,reviews:173,badge:'Sale',category:'Snacks',img:'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=600&q=80',desc:'Almonds, cashews, raisins and pistachios.'},
-  {id:22,title:'Non-Stick Cookware Set',unit:'5 pcs',price:49.99,oldPrice:69.99,rating:5,reviews:88,badge:'Sale',category:'Kitchen & Dining',img:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=600&q=80',desc:'Durable non-stick pans and pots, induction friendly.'},
-  {id:23,title:'Ceramic Dinner Set',unit:'18 pcs',price:39.99,rating:4,reviews:61,badge:'',category:'Kitchen & Dining',img:'https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=600&q=80',desc:'Microwave-safe ceramic plates, bowls and mugs.'},
-  {id:24,title:'Cotton Bath Towels',unit:'Set of 4',price:24.99,oldPrice:29.99,rating:4,reviews:142,badge:'Sale',category:'Home Essentials',img:'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=600&q=80',desc:'Soft, absorbent 100% cotton towels.'},
-  {id:25,title:'Scented Candles',unit:'Set of 3',price:15.99,rating:5,reviews:77,badge:'',category:'Home Essentials',img:'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=600&q=80',desc:'Lavender, vanilla and sandalwood soy candles.'},
-  {id:26,title:'LED Table Lamp',unit:'1 pc',price:29.99,rating:4,reviews:59,badge:'',category:'Home Essentials',img:'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80',desc:'Dimmable LED lamp with warm and cool light modes.'},
-  {id:27,title:'Indoor Plant',unit:'1 pot',price:18.99,rating:5,reviews:103,badge:'',category:'Home Essentials',img:'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=600&q=80',desc:'Low-maintenance air-purifying plant with pot.'},
-  {id:28,title:'All-Purpose Cleaner Kit',unit:'4 items',price:12.99,oldPrice:16.99,rating:4,reviews:124,badge:'Sale',category:'Cleaning',img:'https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=600&q=80',desc:'Surface spray, glass cleaner, cloths and gloves.'},
-  {id:29,title:'Laundry Detergent',unit:'2 kg',price:8.99,rating:4,reviews:210,badge:'',category:'Cleaning',img:'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=600&q=80',desc:'Removes tough stains, gentle on fabrics.'},
-  {id:30,title:'Skincare Essentials',unit:'3 items',price:22.99,oldPrice:27.99,rating:5,reviews:186,badge:'Sale',category:'Personal Care',img:'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=600&q=80',desc:'Cleanser, toner and moisturiser for daily care.'},
-  {id:31,title:'Bamboo Toothbrush',unit:'Pack of 4',price:4.99,rating:4,reviews:92,badge:'',category:'Personal Care',img:'https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?auto=format&fit=crop&w=600&q=80',desc:'Eco-friendly bamboo toothbrushes, soft bristles.'},
-  {id:32,title:'Baby Care Kit',unit:'6 items',price:19.99,rating:5,reviews:71,badge:'',category:'Baby Care',img:'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=600&q=80',desc:'Gentle baby wash, lotion, wipes and more.'},
-  {id:33,title:'Premium Dog Food',unit:'3 kg',price:21.99,oldPrice:24.99,rating:5,reviews:84,badge:'Sale',category:'Pet Supplies',img:'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=600&q=80',desc:'Complete nutrition for adult dogs.'},
-  {id:34,title:'Multivitamin Tablets',unit:'60 tabs',price:13.99,rating:4,reviews:147,badge:'',category:'Health & Wellness',img:'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80',desc:'Daily multivitamins for energy and immunity.'},
-  {id:35,title:'Notebook Set',unit:'Pack of 3',price:7.99,rating:4,reviews:58,badge:'',category:'Stationery',img:'https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=600&q=80',desc:'A5 ruled notebooks with hard covers.'},
-  {id:36,title:'Yoga Mat',unit:'6 mm',price:19.99,oldPrice:24.99,rating:5,reviews:119,badge:'Sale',category:'Sports & Fitness',img:'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?auto=format&fit=crop&w=600&q=80',desc:'Non-slip, cushioned mat for yoga and workouts.'}];
+  {id:1,title:'iPhone 14 Pro Max',price:91999,oldPrice:99999,rating:5,reviews:128,badge:'New',category:'Smartphones',img:'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=600&q=80',desc:'6.7" Super Retina XDR display, A16 Bionic chip and a 48MP pro camera system.'},
+  {id:2,title:'MacBook Pro 14"',price:165999,rating:4,reviews:86,badge:'',category:'Laptops',img:'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=600&q=80',desc:'Pro performance with all-day battery life and a stunning Liquid Retina XDR display.'},
+  {id:3,title:'Apple Watch Series 8',price:28999,oldPrice:33999,rating:5,reviews:214,badge:'Sale',category:'Accessories',img:'https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?auto=format&fit=crop&w=600&q=80',desc:'Advanced health sensors, crash detection and an always-on display.'},
+  {id:4,title:'Nike Air Max 270',price:12999,rating:4,reviews:53,badge:'',category:'Footwear',img:'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80',desc:'Lightweight comfort with Nike\'s biggest heel Air unit yet.'},
+  {id:5,title:'Sony A7 IV Camera',price:207999,rating:5,reviews:42,badge:'New',category:'Gadgets',img:'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80',desc:'33MP full-frame sensor, 4K 60p video and real-time eye autofocus.'},
+  {id:6,title:'Chanel No. 5',price:9999,rating:5,reviews:189,badge:'',category:'Accessories',img:'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=600&q=80',desc:'The timeless floral-aldehyde fragrance, 100ml eau de parfum.'},
+  {id:7,title:'Travel Backpack',price:6599,oldPrice:8299,rating:4,reviews:67,badge:'Sale',category:'Accessories',img:'https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=600&q=80',desc:'Water-resistant 30L backpack with a padded laptop sleeve.'},
+  {id:8,title:'Sony WH-1000XM5',price:33999,rating:5,reviews:156,badge:'',category:'Gadgets',img:'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=80',desc:'Industry-leading noise cancellation with 30-hour battery life.'},
+  {id:9,title:'Fresh Bananas',unit:'1 dozen',price:169,oldPrice:209,rating:5,reviews:312,badge:'Sale',category:'Fruits & Vegetables',img:'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80',desc:'Naturally ripened, sweet bananas, rich in potassium.'},
+  {id:10,title:'Red Apples',unit:'1 kg',price:339,rating:4,reviews:198,badge:'Fresh',category:'Fruits & Vegetables',img:'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=600&q=80',desc:'Crisp, juicy apples picked fresh from the orchard.'},
+  {id:11,title:'Fresh Vegetable Box',unit:'5 kg mix',price:1299,oldPrice:1599,rating:5,reviews:141,badge:'Sale',category:'Fruits & Vegetables',img:'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80',desc:'Seasonal vegetables: tomatoes, peppers, greens and more.'},
+  {id:12,title:'Full Cream Milk',unit:'1 L',price:129,rating:5,reviews:420,badge:'Fresh',category:'Dairy & Bakery',img:'https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80',desc:'Fresh, pasteurised full cream milk.'},
+  {id:13,title:'Farm Fresh Eggs',unit:'12 pcs',price:289,rating:5,reviews:276,badge:'Fresh',category:'Dairy & Bakery',img:'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=600&q=80',desc:'Free-range eggs, high in protein.'},
+  {id:14,title:'Artisan Bread',unit:'400 g',price:249,rating:4,reviews:133,badge:'Fresh',category:'Dairy & Bakery',img:'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80',desc:'Freshly baked sourdough loaf, baked daily.'},
+  {id:15,title:'Basmati Rice',unit:'5 kg',price:999,oldPrice:1299,rating:5,reviews:389,badge:'Sale',category:'Staples & Pantry',img:'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80',desc:'Long-grain aged basmati rice, aromatic and fluffy.'},
+  {id:16,title:'Extra Virgin Olive Oil',unit:'1 L',price:829,rating:4,reviews:167,badge:'',category:'Staples & Pantry',img:'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80',desc:'Cold-pressed olive oil for cooking and salads.'},
+  {id:17,title:'Pure Organic Honey',unit:'500 g',price:589,rating:5,reviews:154,badge:'',category:'Staples & Pantry',img:'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80',desc:'Raw, unprocessed organic honey.'},
+  {id:18,title:'Arabica Coffee Beans',unit:'500 g',price:1099,oldPrice:1399,rating:5,reviews:231,badge:'Sale',category:'Beverages',img:'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80',desc:'Medium-roast, single-origin Arabica beans.'},
+  {id:19,title:'Green Tea',unit:'100 bags',price:459,rating:4,reviews:118,badge:'',category:'Beverages',img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80',desc:'Antioxidant-rich green tea for everyday wellness.'},
+  {id:20,title:'Assorted Cookies',unit:'400 g',price:339,rating:4,reviews:96,badge:'',category:'Snacks',img:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80',desc:'Crunchy butter and chocolate-chip cookies.'},
+  {id:21,title:'Mixed Dry Fruits',unit:'500 g',price:919,oldPrice:1099,rating:5,reviews:173,badge:'Sale',category:'Snacks',img:'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=600&q=80',desc:'Almonds, cashews, raisins and pistachios.'},
+  {id:22,title:'Non-Stick Cookware Set',unit:'5 pcs',price:4199,oldPrice:5899,rating:5,reviews:88,badge:'Sale',category:'Kitchen & Dining',img:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=600&q=80',desc:'Durable non-stick pans and pots, induction friendly.'},
+  {id:23,title:'Ceramic Dinner Set',unit:'18 pcs',price:3399,rating:4,reviews:61,badge:'',category:'Kitchen & Dining',img:'https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=600&q=80',desc:'Microwave-safe ceramic plates, bowls and mugs.'},
+  {id:24,title:'Cotton Bath Towels',unit:'Set of 4',price:2099,oldPrice:2499,rating:4,reviews:142,badge:'Sale',category:'Home Essentials',img:'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=600&q=80',desc:'Soft, absorbent 100% cotton towels.'},
+  {id:25,title:'Scented Candles',unit:'Set of 3',price:1399,rating:5,reviews:77,badge:'',category:'Home Essentials',img:'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=600&q=80',desc:'Lavender, vanilla and sandalwood soy candles.'},
+  {id:26,title:'LED Table Lamp',unit:'1 pc',price:2499,rating:4,reviews:59,badge:'',category:'Home Essentials',img:'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80',desc:'Dimmable LED lamp with warm and cool light modes.'},
+  {id:27,title:'Indoor Plant',unit:'1 pot',price:1599,rating:5,reviews:103,badge:'',category:'Home Essentials',img:'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=600&q=80',desc:'Low-maintenance air-purifying plant with pot.'},
+  {id:28,title:'All-Purpose Cleaner Kit',unit:'4 items',price:1099,oldPrice:1499,rating:4,reviews:124,badge:'Sale',category:'Cleaning',img:'https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=600&q=80',desc:'Surface spray, glass cleaner, cloths and gloves.'},
+  {id:29,title:'Laundry Detergent',unit:'2 kg',price:749,rating:4,reviews:210,badge:'',category:'Cleaning',img:'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=600&q=80',desc:'Removes tough stains, gentle on fabrics.'},
+  {id:30,title:'Skincare Essentials',unit:'3 items',price:1999,oldPrice:2399,rating:5,reviews:186,badge:'Sale',category:'Personal Care',img:'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=600&q=80',desc:'Cleanser, toner and moisturiser for daily care.'},
+  {id:31,title:'Bamboo Toothbrush',unit:'Pack of 4',price:419,rating:4,reviews:92,badge:'',category:'Personal Care',img:'https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?auto=format&fit=crop&w=600&q=80',desc:'Eco-friendly bamboo toothbrushes, soft bristles.'},
+  {id:32,title:'Baby Care Kit',unit:'6 items',price:1699,rating:5,reviews:71,badge:'',category:'Baby Care',img:'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=600&q=80',desc:'Gentle baby wash, lotion, wipes and more.'},
+  {id:33,title:'Premium Dog Food',unit:'3 kg',price:1899,oldPrice:2099,rating:5,reviews:84,badge:'Sale',category:'Pet Supplies',img:'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=600&q=80',desc:'Complete nutrition for adult dogs.'},
+  {id:34,title:'Multivitamin Tablets',unit:'60 tabs',price:1199,rating:4,reviews:147,badge:'',category:'Health & Wellness',img:'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80',desc:'Daily multivitamins for energy and immunity.'},
+  {id:35,title:'Notebook Set',unit:'Pack of 3',price:669,rating:4,reviews:58,badge:'',category:'Stationery',img:'https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=600&q=80',desc:'A5 ruled notebooks with hard covers.'},
+  {id:36,title:'Yoga Mat',unit:'6 mm',price:1699,oldPrice:2099,rating:5,reviews:119,badge:'Sale',category:'Sports & Fitness',img:'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?auto=format&fit=crop&w=600&q=80',desc:'Non-slip, cushioned mat for yoga and workouts.'}];
 const TESTIMONIALS=[
   {name:'Ava Martin',role:'Verified Buyer',avatar:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=80&q=80',text:'Fast shipping and excellent support. The product exceeded my expectations!',stars:5},
   {name:'Michael Lee',role:'Frequent Shopper',avatar:'https://images.unsplash.com/photo-1546456073-6712f79251bb?auto=format&fit=crop&w=80&q=80',text:'Great selection and smooth checkout. Will definitely shop again.',stars:4},
   {name:'Sophia Chen',role:'Designer',avatar:'https://images.unsplash.com/photo-1494790108378-be9c29b29330?auto=format&fit=crop&w=80&q=80',text:'Love the quality and the packaging. Everything arrived in perfect condition.',stars:5},
   {name:'James Wilson',role:'Tech Enthusiast',avatar:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80',text:'Amazing prices on electronics. The MacBook deal was unbeatable.',stars:5}];
-const FREE_SHIP=50, SHIP_COST=4.99, TAX=0.08, DEAL_ID=8, DEAL_PRICE=299;
+const FREE_SHIP=499, SHIP_COST=40, TAX=0.08, DEAL_ID=8, DEAL_PRICE=24999;
 
 /* ================= STATE (saved in browser) ================= */
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const load=(k,d)=>{try{const v=JSON.parse(store.get(k));return v==null?d:v}catch(e){return d}};
 let cart=load('nx_cart',[]);      // [{id,qty,price}]
 let wish=load('nx_wish',[]);      // [id]
-const filters={q:'',cat:'all',max:2500,sale:false,sort:'featured'};
+const filters={q:'',cat:'all',max:210000,sale:false,sort:'featured'};
 const save=()=>{store.set('nx_cart',JSON.stringify(cart));store.set('nx_wish',JSON.stringify(wish))};
 
 /* ================= HELPERS ================= */
 const $=s=>document.querySelector(s);
-const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stars=n=>'<i class="fas fa-star"></i>'.repeat(n)+'<i class="far fa-star"></i>'.repeat(5-n);
 const byId=id=>PRODUCTS.find(p=>p.id===id);
@@ -518,7 +520,7 @@ function renderCart(){
     <div class="free-bar"><div style="width:${Math.min(100,t.sub/FREE_SHIP*100)}%"></div></div>
     <div class="row"><span class="muted">Subtotal</span><span>${money(t.sub)}</span></div>
     <div class="row"><span class="muted">Shipping</span><span>${t.ship?money(t.ship):'Free'}</span></div>
-    <div class="row"><span class="muted">Tax (8%)</span><span>${money(t.tax)}</span></div>
+    <div class="row"><span class="muted">GST (8%)</span><span>${money(t.tax)}</span></div>
     <div class="row total"><span>Total</span><span>${money(t.total)}</span></div>
     <button class="btn btn-primary btn-block" style="margin-top:14px" id="toCheckout"><i class="fas fa-lock"></i> Checkout</button>
     <button class="btn btn-outline btn-block btn-sm" style="margin-top:8px" id="clearCart">Clear cart</button>`;
@@ -560,7 +562,7 @@ function quickView(id){
       <div class="price" style="font-size:28px">${money(p.price)}${p.unit?` <span class="muted" style="font-size:14px;font-weight:400">/ ${esc(p.unit)}</span>`:''}${p.oldPrice?`<span class="old">${money(p.oldPrice)}</span> <span class="p-tag sale" style="position:static;margin-left:8px">-${Math.round((1-p.price/p.oldPrice)*100)}%</span>`:''}</div>
       <p class="muted">${esc(p.desc)}</p>
       <ul class="muted" style="list-style:none;font-size:14px;display:grid;gap:6px">
-        <li><i class="fas fa-truck-fast" style="color:var(--accent2);width:20px"></i> Free shipping over $${FREE_SHIP}</li>
+        <li><i class="fas fa-truck-fast" style="color:var(--accent2);width:20px"></i> Free delivery over ${money(FREE_SHIP)}</li>
         <li><i class="fas fa-rotate-left" style="color:var(--accent2);width:20px"></i> 30-day easy returns</li>
         <li><i class="fas fa-shield-halved" style="color:var(--accent2);width:20px"></i> 1-year warranty</li></ul>
       <div style="display:flex;gap:10px;align-items:center;margin-top:8px">
@@ -623,11 +625,11 @@ function checkout(){
 }
 
 /* ================= FILTERS ================= */
-function applyFilters(){renderCategories();renderProducts()}
+function applyFilters(){renderCategories();renderProducts();document.querySelectorAll('.qc').forEach(b=>b.classList.toggle('on',b.dataset.cat===filters.cat))}
 function resetFilters(){
-  Object.assign(filters,{q:'',cat:'all',max:2500,sale:false,sort:'featured'});
-  $('#searchInput').value=$('#searchInputM').value='';$('#priceRange').value=2500;$('#priceVal').textContent='$2500';
-  $('#sortSelect').value='featured';$('#saleChip').classList.remove('on');applyFilters();
+  Object.assign(filters,{q:'',cat:'all',max:210000,sale:false,sort:'featured'});
+  $('#searchInput').value=$('#searchInputM').value='';$('#priceRange').value=210000;$('#priceVal').textContent=money(210000);
+  $('#sortSelect').value='featured';$('#saleChip').classList.remove('on');$('#catSelect').value='all';applyFilters();
 }
 
 /* ================= DEAL TIMER ================= */
@@ -648,7 +650,7 @@ document.addEventListener('click',e=>{
   else if(d.rm)removeLine(+d.rm);
   else if(d.wmove){const id=+d.wmove;wish=wish.filter(x=>x!==id);save();addToCart(id);renderWish();renderProducts()}
   else if('close' in d)closeAll();
-  else if(d.cat){filters.cat=filters.cat===d.cat?'all':d.cat;applyFilters();$('#products').scrollIntoView()}
+  else if(d.cat){filters.cat=filters.cat===d.cat?'all':d.cat;applyFilters();if(!t.classList.contains('qc'))$('#products').scrollIntoView()}
   else if(t.id==='toCheckout')checkout();
   else if(t.id==='clearCart'){cart=[];save();updateCounts();renderCart();toast('Cart cleared','warn')}
 });
@@ -660,7 +662,7 @@ $('#buyDeal').onclick=()=>addToCart(DEAL_ID,1,DEAL_PRICE);
 ['#searchInput','#searchInputM'].forEach(s=>$(s).addEventListener('input',e=>{filters.q=e.target.value.trim();renderProducts()}));
 $('#searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#products').scrollIntoView()});
 $('#catSelect').onchange=e=>{filters.cat=e.target.value;applyFilters()};
-$('#priceRange').oninput=e=>{filters.max=+e.target.value;$('#priceVal').textContent='$'+e.target.value;renderProducts()};
+$('#priceRange').oninput=e=>{filters.max=+e.target.value;$('#priceVal').textContent=money(+e.target.value);renderProducts()};
 $('#saleChip').onclick=e=>{filters.sale=!filters.sale;e.currentTarget.classList.toggle('on',filters.sale);renderProducts()};
 $('#sortSelect').onchange=e=>{filters.sort=e.target.value;renderProducts()};
 $('#resetFilters').onclick=resetFilters;
