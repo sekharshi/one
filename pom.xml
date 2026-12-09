@@ -1,30 +1,310 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-  <modelVersion>4.0.0</modelVersion>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sekhar Gowd — Groceries, Hotels, Bus & Services</title>
+<style>
+:root{--bg:#0b0b14;--bg2:#141422;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--text:#ececf4;--muted:#9a9ab0;--a:#7c5cff;--b:#00e0c6;--pink:#ff4d8d;--grad:linear-gradient(135deg,#7c5cff,#00e0c6)}
+[data-theme=light]{--bg:#f5f5fa;--bg2:#fff;--card:#fff;--line:rgba(20,20,50,.12);--text:#16162a;--muted:#5f5f78}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:14px;min-height:64px}
+.logo{font-weight:800;font-size:22px;white-space:nowrap}
+.search{flex:1;display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 16px}
+.search input{flex:1;border:0;background:none;outline:none;padding:10px 0}
+.ib{position:relative;width:42px;height:42px;border-radius:50%;font-size:19px}.ib:hover{background:var(--card)}
+.cnt{position:absolute;top:-2px;right:-2px;background:var(--pink);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+.tab{white-space:nowrap;padding:8px 16px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-weight:600;font-size:14px}
+.tab.on{background:var(--grad);color:#0b0b14;border-color:transparent}
+.hero{margin:22px 0;padding:40px;border-radius:24px;background:radial-gradient(circle at 80% 20%,rgba(0,224,198,.25),transparent 50%),radial-gradient(circle at 10% 90%,rgba(124,92,255,.35),transparent 50%),var(--bg2);border:1px solid var(--line)}
+.hero h1{font-size:clamp(28px,4.5vw,48px);line-height:1.1;margin-bottom:10px}
+.hero p{color:var(--muted);max-width:600px}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:24px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 10px;text-align:center;font-weight:600;font-size:14px;transition:.2s}
+.q:hover{border-color:var(--a);transform:translateY(-3px)}.q span{display:block;font-size:30px}
+h2{font-size:24px;margin:28px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:.2s}
+.card:hover{border-color:var(--a);transform:translateY(-3px)}
+.emo{font-size:46px;height:80px;display:grid;place-items:center;background:var(--bg2);border-radius:12px}
+.muted{color:var(--muted);font-size:13px}
+.price{font-weight:800;font-size:18px}.old{color:var(--muted);text-decoration:line-through;font-size:13px;margin-left:6px;font-weight:400}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{padding:9px 18px;border-radius:999px;font-weight:700;background:var(--grad);color:#0b0b14}
+.btn.o{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.btn.full{width:100%}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.form label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.form input,.form select,.mbox input,.mbox select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;outline:none}
+.list{display:flex;flex-direction:column;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.item .emo{width:80px;height:80px;flex-shrink:0}.item .info{flex:1;min-width:180px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(0,224,198,.15);color:var(--b);margin-right:4px}
+.call{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--grad);color:#0b0b14;border-radius:20px;padding:22px;margin:30px 0}
+.call b{font-size:22px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.25s;z-index:90}.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;width:min(400px,100%);height:100%;background:var(--bg2);border-left:1px solid var(--line);transform:translateX(100%);transition:.3s;z-index:100;display:flex;flex-direction:column}
+.drawer.on{transform:none}.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.db{flex:1;overflow:auto;padding:12px 20px}.df{padding:16px 20px;border-top:1px solid var(--line)}
+.line{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px}.qty button{width:28px;height:28px}
+.modal{position:fixed;inset:0;display:grid;place-items:center;padding:16px;z-index:110;opacity:0;pointer-events:none;transition:.25s}.modal.on{opacity:1;pointer-events:auto}
+.mbox{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:24px;width:min(460px,100%);max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+.seat{padding:8px 0;border-radius:8px;border:1px solid var(--line);font-size:12px}.seat.on{background:var(--grad);color:#0b0b14}.seat.x{opacity:.3;cursor:not-allowed}
+#toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--bg2);border:1px solid var(--line);padding:10px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:14px}
+footer{border-top:1px solid var(--line);padding:24px 0;margin-top:30px;color:var(--muted);font-size:14px}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.hide{display:none}
+@media(max-width:640px){.hero{padding:24px}.search{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="logo">🛍️ Sekhar <span class="grad">Gowd</span></div>
+    <div class="search"><input id="q" placeholder="Search groceries, hotels, services…"></div>
+    <button class="ib" id="themeBtn" title="Light/Dark">🌓</button>
+    <button class="ib" id="bookBtn" title="My bookings">📋<span class="cnt" id="bookCnt">0</span></button>
+    <button class="ib" id="cartBtn" title="Cart">🛒<span class="cnt" id="cartCnt">0</span></button>
+  </div>
+  <div class="wrap tabs" id="tabs"></div>
+</header>
 
-  <groupId>com.nexusshop</groupId>
-  <artifactId>nexusshop</artifactId>
-  <version>1.0</version>
-  <packaging>war</packaging>
+<main class="wrap" id="main"></main>
 
-  <properties>
-    <maven.compiler.release>21</maven.compiler.release>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-  </properties>
+<footer><div class="wrap row"><span>© <span id="yr"></span> Sekhar Gowd. All rights reserved.</span><span>📞 Helpline: 1800-123-4567 · Demo site</span></div></footer>
 
-  <build>
-    <finalName>nexusshop</finalName>
-    <plugins>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-war-plugin</artifactId>
-        <version>3.4.0</version>
-        <configuration>
-          <failOnMissingWebXml>false</failOnMissingWebXml>
-        </configuration>
-      </plugin>
-    </plugins>
-  </build>
-</project>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="cartD"><div class="dh"><b>🛒 Your cart</b><button class="ib" data-close>✕</button></div><div class="db" id="cartB"></div><div class="df" id="cartF"></div></aside>
+<aside class="drawer" id="bookD"><div class="dh"><b>📋 My bookings</b><button class="ib" data-close>✕</button></div><div class="db" id="bookB"></div></aside>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div id="toasts"></div>
+
+<script>
+const GROCERIES=[
+ ['🍌','Bananas','1 dozen',60,70,'Fruits'],['🍎','Apples','1 kg',180,220,'Fruits'],['🍅','Tomatoes','1 kg',40,0,'Vegetables'],
+ ['🧅','Onions','1 kg',35,45,'Vegetables'],['🥔','Potatoes','1 kg',30,0,'Vegetables'],['🥛','Milk','1 L',68,0,'Dairy'],
+ ['🥚','Eggs','12 pcs',84,96,'Dairy'],['🧈','Butter','500 g',275,0,'Dairy'],['🍞','Bread','400 g',45,0,'Bakery'],
+ ['🍚','Basmati Rice','5 kg',650,799,'Staples'],['🌾','Wheat Atta','5 kg',280,320,'Staples'],['🫘','Toor Dal','1 kg',160,0,'Staples'],
+ ['🛢️','Sunflower Oil','1 L',150,175,'Staples'],['🧂','Salt','1 kg',25,0,'Staples'],['🍬','Sugar','1 kg',48,0,'Staples'],
+ ['☕','Tea Powder','500 g',240,280,'Beverages'],['🥤','Soft Drink','2 L',95,0,'Beverages'],['🍪','Biscuits','Pack of 4',100,120,'Snacks'],
+ ['🥜','Dry Fruits Mix','500 g',450,550,'Snacks'],['🍫','Chocolates','Pack of 5',150,0,'Snacks']];
+const ESSENTIALS=[
+ ['🧼','Bath Soap','Pack of 4',160,200,'Personal Care'],['🧴','Shampoo','650 ml',399,499,'Personal Care'],['🪥','Toothpaste','2 x 150 g',180,0,'Personal Care'],
+ ['🧻','Toilet Rolls','Pack of 6',240,0,'Household'],['🧽','Dish Wash Gel','750 ml',165,190,'Cleaning'],['🧺','Detergent','2 kg',399,450,'Cleaning'],
+ ['🪣','Floor Cleaner','1 L',199,0,'Cleaning'],['🪔','LED Bulbs','Pack of 4',349,499,'Electricals'],['🔋','Batteries AA','Pack of 8',220,0,'Electricals'],
+ ['🛏️','Bedsheet Set','Double',899,1299,'Home Decor'],['🍳','Non-Stick Pan','24 cm',799,999,'Kitchen'],['🍽️','Dinner Set','18 pcs',1499,1999,'Kitchen'],
+ ['🦟','Mosquito Repellent','Pack of 2',180,0,'Household'],['👶','Baby Diapers','Pack of 50',899,1099,'Baby Care'],['🐕','Dog Food','3 kg',1199,0,'Pet Care']];
+const HOTELS=[
+ ['🏨','Taj Krishna','Hyderabad','Banjara Hills',8500,4.8,['Pool','Spa','Free WiFi']],
+ ['🏩','Novotel Airport','Hyderabad','Shamshabad',5200,4.5,['Breakfast','Airport shuttle']],
+ ['🏖️','Sea Breeze Resort','Goa','Calangute',4500,4.4,['Beach view','Pool']],
+ ['🏔️','Snow Valley Inn','Manali','Old Manali',3200,4.3,['Mountain view','Heater']],
+ ['🏯','Heritage Palace','Jaipur','Pink City',6100,4.6,['Heritage','Breakfast']],
+ ['🏢','City Comfort','Bengaluru','Koramangala',2800,4.1,['Free WiFi','Parking']],
+ ['🌴','Backwater Retreat','Kochi','Alleppey',3900,4.7,['Houseboat','Ayurveda']],
+ ['🛕','Temple View Stay','Tirupati','Near Alipiri',1800,4.2,['Free WiFi','Veg meals']]];
+const CITIES=['Hyderabad','Bengaluru','Chennai','Vijayawada','Visakhapatnam','Tirupati','Mumbai','Pune','Goa'];
+const OPERATORS=[['APSRTC Garuda','AC Sleeper',0.9],['TSRTC Rajdhani','AC Seater',0.75],['Orange Travels','AC Sleeper',1],['VRL Travels','Non-AC Sleeper',0.7],['SRS Travels','AC Seater',0.8],['Kaveri Travels','Volvo Multi-Axle',1.15]];
+const SERVICES=[
+ ['🔌','Electrician','Wiring, fan & switch repair',299],['🚰','Plumber','Leak fixing, tap & pipe work',249],['❄️','AC Service','Gas refill, cleaning & repair',599],
+ ['🧹','Home Cleaning','Full house deep cleaning',1499],['🪳','Pest Control','Cockroach, termite & bed bugs',899],['🪚','Carpenter','Furniture repair & fitting',349],
+ ['🎨','Painting','Wall painting per room',2499],['📺','Appliance Repair','TV, fridge & washing machine',399],['💇','Salon at Home','Haircut, facial & grooming',499],
+ ['🚗','Car Wash','Doorstep car cleaning',399],['🧑‍⚕️','Doctor on Call','Home visit by a GP',699],['🚚','Packers & Movers','Home shifting',4999]];
+const RECHARGE=[['📱','Mobile Recharge'],['📡','DTH Recharge'],['💡','Electricity Bill'],['💧','Water Bill'],['🔥','Gas Cylinder'],['🌐','Broadband']];
+const TABS=[['home','🏠 Home'],['grocery','🥦 Groceries'],['essentials','🧴 Home Essentials'],['hotels','🏨 Hotels'],['bus','🚌 Bus Tickets'],['services','🛠️ Home Services'],['recharge','💳 Recharge & Bills']];
+
+const ls={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cart=ls.get('sg_cart',[]),bookings=ls.get('sg_book',[]),tab='home',query='';
+const $=s=>document.querySelector(s);
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const today=()=>new Date().toISOString().slice(0,10);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').append(t);setTimeout(()=>t.remove(),2600)}
+function save(){ls.set('sg_cart',cart);ls.set('sg_book',bookings);$('#cartCnt').textContent=cart.reduce((s,i)=>s+i.q,0);$('#bookCnt').textContent=bookings.length}
+const match=(...f)=>!query||f.join(' ').toLowerCase().includes(query);
+
+function renderTabs(){$('#tabs').innerHTML=TABS.map(([k,l])=>`<button class="tab ${tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}
+function go(k){tab=k;renderTabs();render();window.scrollTo({top:0,behavior:'smooth'})}
+
+function productCards(list,type){
+  const f=list.filter(p=>match(p[1],p[5]));
+  if(!f.length)return '<div class="empty">No items found.</div>';
+  return '<div class="grid">'+f.map(p=>{const id=type+':'+p[1];return `<div class="card"><div class="emo">${p[0]}</div><span class="muted">${p[5]}</span><b>${p[1]}</b><span class="muted">${p[2]}</span>
+  <div class="row"><span class="price">${inr(p[3])}${p[4]?`<span class="old">${inr(p[4])}</span>`:''}</span><button class="btn" data-add="${esc(id)}">Add</button></div></div>`}).join('')+'</div>';
+}
+
+function render(){
+  const m=$('#main');
+  if(tab==='home'){
+    m.innerHTML=`<section class="hero"><h1>Welcome to <span class="grad">Sekhar Gowd</span><br>everything you need, in one place.</h1>
+    <p>Order groceries and home essentials, book hotels and bus tickets, and call trusted experts to your home. Free delivery on orders above ₹499.</p>
+    <div class="quick">${TABS.slice(1).map(([k,l])=>`<button class="q" data-tab="${k}"><span>${l.split(' ')[0]}</span>${l.slice(l.indexOf(' ')+1)}</button>`).join('')}</div></section>
+    <h2>🔥 Today's grocery deals</h2>${productCards(GROCERIES.filter(p=>p[4]).slice(0,4),'g')}
+    <h2>🏨 Popular hotels</h2>${hotelList(HOTELS.slice(0,3))}
+    <h2>🛠️ Top home services</h2>${serviceCards(SERVICES.slice(0,4))}
+    <div class="call"><div><b>Need help? Call us 24/7</b><br>Orders, bookings or service requests: we're one call away.</div><a class="btn o" style="background:#0b0b14;color:#fff" href="tel:18001234567">📞 1800-123-4567</a></div>`;
+  }
+  else if(tab==='grocery')m.innerHTML='<h2>🥦 Groceries</h2>'+productCards(GROCERIES,'g');
+  else if(tab==='essentials')m.innerHTML='<h2>🧴 Home Essentials</h2>'+productCards(ESSENTIALS,'e');
+  else if(tab==='hotels'){
+    m.innerHTML=`<h2>🏨 Hotel Booking</h2><div class="form">
+     <label>City<select id="hCity"><option value="">All cities</option>${[...new Set(HOTELS.map(h=>h[2]))].map(c=>`<option>${c}</option>`).join('')}</select></label>
+     <label>Check-in<input type="date" id="hIn" value="${today()}" min="${today()}"></label>
+     <label>Nights<input type="number" id="hN" value="1" min="1" max="30"></label>
+     <label>Guests<select id="hG"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div><div id="hList"></div>`;
+    const draw=()=>{const c=$('#hCity').value;$('#hList').innerHTML=hotelList(HOTELS.filter(h=>!c||h[2]===c))};
+    $('#hCity').onchange=draw;draw();
+  }
+  else if(tab==='bus'){
+    m.innerHTML=`<h2>🚌 Bus Ticket Booking</h2><div class="form">
+     <label>From<select id="bFrom">${CITIES.map(c=>`<option>${c}</option>`).join('')}</select></label>
+     <label>To<select id="bTo">${CITIES.map((c,i)=>`<option ${i===1?'selected':''}>${c}</option>`).join('')}</select></label>
+     <label>Date<input type="date" id="bDate" value="${today()}" min="${today()}"></label>
+     <label>&nbsp;<button class="btn" id="bSearch">Search buses</button></label></div><div id="bList"></div>`;
+    $('#bSearch').onclick=searchBus;searchBus();
+  }
+  else if(tab==='services')m.innerHTML='<h2>🛠️ Home Services</h2><p class="muted" style="margin:-8px 0 14px">Verified professionals at your doorstep. Book a slot or call directly.</p>'+serviceCards(SERVICES);
+  else if(tab==='recharge'){
+    m.innerHTML=`<h2>💳 Recharge & Bill Payments</h2><div class="grid">${RECHARGE.map(r=>`<div class="card"><div class="emo">${r[0]}</div><b>${r[1]}</b><button class="btn" data-recharge="${r[1]}">Pay now</button></div>`).join('')}</div>`;
+  }
+}
+
+function hotelList(list){
+  const f=list.filter(h=>match(h[1],h[2],h[3]));
+  if(!f.length)return '<div class="empty">No hotels found.</div>';
+  return '<div class="list">'+f.map(h=>`<div class="item"><div class="emo">${h[0]}</div><div class="info"><b>${h[1]}</b> <span class="muted">⭐ ${h[5]}</span><br><span class="muted">📍 ${h[3]}, ${h[2]}</span><br>${h[6].map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+  <div style="text-align:right"><div class="price">${inr(h[4])}</div><span class="muted">per night</span><br><button class="btn" style="margin-top:6px" data-hotel="${esc(h[1])}">Book</button></div></div>`).join('')+'</div>';
+}
+
+function serviceCards(list){
+  const f=list.filter(s=>match(s[1],s[2]));
+  if(!f.length)return '<div class="empty">No services found.</div>';
+  return '<div class="grid">'+f.map(s=>`<div class="card"><div class="emo">${s[0]}</div><b>${s[1]}</b><span class="muted">${s[2]}</span><span class="muted">Starts at <b style="color:var(--text)">${inr(s[3])}</b></span>
+  <div class="row"><a class="btn o" href="tel:18001234567">📞 Call</a><button class="btn" data-service="${esc(s[1])}">Book</button></div></div>`).join('')+'</div>';
+}
+
+function searchBus(){
+  const f=$('#bFrom').value,t=$('#bTo').value,d=$('#bDate').value;
+  if(f===t){$('#bList').innerHTML='<div class="empty">From and To cities must be different.</div>';return}
+  const seed=(f+t).split('').reduce((s,c)=>s+c.charCodeAt(0),0),base=400+(seed%9)*80;
+  $('#bList').innerHTML='<div class="list">'+OPERATORS.map((o,i)=>{const dep=(18+i*1.25)%24,h=Math.floor(dep),mi=dep%1?'45':'00',fare=Math.round(base*o[2]/10)*10;
+   return `<div class="item"><div class="emo">🚌</div><div class="info"><b>${o[0]}</b><br><span class="muted">${o[1]}</span><br><span class="muted">${f} ${String(h).padStart(2,'0')}:${mi} → ${t} · ${8+i%3} hrs</span></div>
+   <div style="text-align:right"><div class="price">${inr(fare)}</div><span class="muted">${20+(seed+i)%15} seats left</span><br><button class="btn" style="margin-top:6px" data-bus="${i}" data-fare="${fare}" data-route="${f} → ${t}" data-date="${d}" data-time="${String(h).padStart(2,'0')}:${mi}">Select seats</button></div></div>`}).join('')+'</div>';
+}
+
+/* ---------- cart ---------- */
+function findProduct(id){const[t,n]=id.split(':');return(t==='g'?GROCERIES:ESSENTIALS).find(p=>p[1]===n)}
+function addCart(id){const l=cart.find(i=>i.id===id);l?l.q++:cart.push({id,q:1});save();toast('✅ '+id.split(':')[1]+' added to cart')}
+function cartTotals(){const sub=cart.reduce((s,i)=>s+findProduct(i.id)[3]*i.q,0),del=sub===0||sub>=499?0:40;return{sub,del,total:sub+del}}
+function renderCart(){
+  if(!cart.length){$('#cartB').innerHTML='<div class="empty">🛒<br>Your cart is empty.</div>';$('#cartF').innerHTML='';return}
+  $('#cartB').innerHTML=cart.map((i,k)=>{const p=findProduct(i.id);return `<div class="line"><span style="font-size:30px">${p[0]}</span><div style="flex:1"><b>${p[1]}</b><br><span class="muted">${p[2]} · ${inr(p[3])}</span></div>
+   <div class="qty"><button data-dec="${k}">−</button><b>${i.q}</b><button data-inc="${k}">+</button></div></div>`}).join('');
+  const t=cartTotals();
+  $('#cartF').innerHTML=`<div class="row muted"><span>Subtotal</span><span>${inr(t.sub)}</span></div><div class="row muted"><span>Delivery</span><span>${t.del?inr(t.del):'Free'}</span></div>
+   ${t.del?`<div class="muted" style="font-size:12px">Add ${inr(499-t.sub)} more for free delivery</div>`:''}
+   <div class="row" style="font-size:18px;font-weight:800;margin:8px 0"><span>Total</span><span>${inr(t.total)}</span></div><button class="btn full" id="checkout">Checkout</button>`;
+}
+
+/* ---------- panels ---------- */
+function open(el){closeAll();el.classList.add('on');$('#ov').classList.add('on')}
+function closeAll(){document.querySelectorAll('.drawer.on,.modal.on').forEach(e=>e.classList.remove('on'));$('#ov').classList.remove('on')}
+function modal(html){$('#mbox').innerHTML=html;open($('#modal'))}
+function contactFields(){return `<input id="cName" placeholder="Full name"><input id="cPhone" placeholder="Mobile number (10 digits)" maxlength="10">`}
+function checkContact(){const n=$('#cName').value.trim(),p=$('#cPhone').value.trim();if(!n||!/^[6-9]\d{9}$/.test(p)){toast('⚠️ Enter your name and a valid 10-digit mobile number');return null}return{n,p}}
+function addBooking(b){b.id='SG'+Date.now().toString().slice(-7);bookings.unshift(b);save();
+  modal(`<div style="text-align:center;font-size:56px">✅</div><h3 style="text-align:center">Booking confirmed!</h3><p class="muted" style="text-align:center">${b.title}<br>${b.detail}<br>Booking ID <b>${b.id}</b> · ${inr(b.amount)}</p><button class="btn full" data-close>Done</button>`);toast('🎉 Booking confirmed')}
+
+function renderBookings(){
+  $('#bookB').innerHTML=bookings.length?bookings.map((b,i)=>`<div class="line"><span style="font-size:28px">${b.icon}</span><div style="flex:1"><b>${b.title}</b><br><span class="muted">${b.detail}<br>ID ${b.id} · ${inr(b.amount)}</span></div><button class="btn o" data-cancel="${i}">Cancel</button></div>`).join('')
+   :'<div class="empty">📋<br>No bookings yet.</div>';
+}
+
+function hotelModal(name){
+  const h=HOTELS.find(x=>x[1]===name),inD=$('#hIn')?.value||today(),n=+($('#hN')?.value||1),g=$('#hG')?.value||2;
+  modal(`<h3>${h[0]} ${h[1]}</h3><span class="muted">📍 ${h[3]}, ${h[2]}</span>
+   <label class="muted">Check-in<input type="date" id="mIn" value="${inD}" min="${today()}"></label>
+   <label class="muted">Nights<input type="number" id="mN" value="${n}" min="1" max="30"></label>
+   <label class="muted">Room<select id="mRoom"><option value="1">Standard</option><option value="1.3">Deluxe (+30%)</option><option value="1.8">Suite (+80%)</option></select></label>
+   ${contactFields()}<div class="row"><b>Total</b><b id="mTot"></b></div><button class="btn full" id="mOk">Confirm booking</button>`);
+  const calc=()=>Math.round(h[4]*(+$('#mN').value||1)*(+$('#mRoom').value));
+  const upd=()=>$('#mTot').textContent=inr(calc());upd();$('#mN').oninput=upd;$('#mRoom').onchange=upd;
+  $('#mOk').onclick=()=>{const c=checkContact();if(!c)return;addBooking({icon:'🏨',title:h[1]+', '+h[2],detail:`${$('#mIn').value} · ${$('#mN').value} night(s) · ${g} guest(s) · ${c.n}`,amount:calc()})};
+}
+
+function busModal(b){
+  const fare=+b.fare,taken=new Set([2,5,9,14,17,22,27]);let sel=[];
+  modal(`<h3>🚌 ${OPERATORS[b.bus][0]}</h3><span class="muted">${b.route} · ${b.date} · ${b.time}</span><b>Choose seats</b>
+   <div class="seats">${Array.from({length:32},(_,i)=>`<button class="seat ${taken.has(i)?'x':''}" data-seat="${i}">${i+1}</button>`).join('')}</div>
+   ${contactFields()}<div class="row"><b id="sInfo">No seats selected</b><b id="sTot">₹0</b></div><button class="btn full" id="mOk">Pay & book</button>`);
+  $('#mbox').querySelectorAll('.seat').forEach(s=>s.onclick=()=>{const i=+s.dataset.seat;if(taken.has(i))return;
+   sel.includes(i)?sel=sel.filter(x=>x!==i):sel.length<6?sel.push(i):toast('⚠️ Max 6 seats');s.classList.toggle('on',sel.includes(i));
+   $('#sInfo').textContent=sel.length?'Seats: '+sel.map(x=>x+1).join(', '):'No seats selected';$('#sTot').textContent=inr(sel.length*fare)});
+  $('#mOk').onclick=()=>{if(!sel.length){toast('⚠️ Select at least one seat');return}const c=checkContact();if(!c)return;
+   addBooking({icon:'🚌',title:b.route+' · '+OPERATORS[b.bus][0],detail:`${b.date} ${b.time} · Seats ${sel.map(x=>x+1).join(', ')} · ${c.n}`,amount:sel.length*fare})};
+}
+
+function serviceModal(name){
+  const s=SERVICES.find(x=>x[1]===name);
+  modal(`<h3>${s[0]} ${s[1]}</h3><span class="muted">${s[2]} · from ${inr(s[3])}</span>
+   <label class="muted">Date<input type="date" id="sD" value="${today()}" min="${today()}"></label>
+   <label class="muted">Time slot<select id="sT"><option>09:00 – 11:00 AM</option><option>11:00 AM – 01:00 PM</option><option>02:00 – 04:00 PM</option><option>04:00 – 06:00 PM</option><option>06:00 – 08:00 PM</option></select></label>
+   <input id="sAddr" placeholder="Full address">${contactFields()}
+   <button class="btn full" id="mOk">Book service</button><a class="btn o full" style="text-align:center" href="tel:18001234567">📞 Or call 1800-123-4567</a>`);
+  $('#mOk').onclick=()=>{if(!$('#sAddr').value.trim()){toast('⚠️ Enter your address');return}const c=checkContact();if(!c)return;
+   addBooking({icon:s[0],title:s[1],detail:`${$('#sD').value} · ${$('#sT').value} · ${c.n}, ${c.p}`,amount:s[3]})};
+}
+
+function rechargeModal(name){
+  modal(`<h3>💳 ${name}</h3><input id="rNo" placeholder="${name.includes('Mobile')?'Mobile number':'Customer / account number'}"><input id="rAmt" type="number" placeholder="Amount (₹)" min="10">
+   <select id="rPay"><option>UPI</option><option>Debit / Credit card</option><option>Net banking</option></select><button class="btn full" id="mOk">Pay now</button>`);
+  $('#mOk').onclick=()=>{const no=$('#rNo').value.trim(),a=+$('#rAmt').value;if(no.length<6||a<10){toast('⚠️ Enter a valid number and amount (min ₹10)');return}
+   addBooking({icon:'💳',title:name,detail:`${no} · paid by ${$('#rPay').value}`,amount:a})};
+}
+
+function checkoutModal(){
+  const t=cartTotals();
+  modal(`<h3>🛒 Checkout</h3>${contactFields()}<input id="oAddr" placeholder="Delivery address"><input id="oPin" placeholder="PIN code" maxlength="6">
+   <select id="oPay"><option>UPI</option><option>Cash on delivery</option><option>Debit / Credit card</option></select>
+   <div class="row"><b>Total to pay</b><b>${inr(t.total)}</b></div><button class="btn full" id="mOk">Place order</button>`);
+  $('#mOk').onclick=()=>{if(!$('#oAddr').value.trim()||!/^\d{6}$/.test($('#oPin').value)){toast('⚠️ Enter address and 6-digit PIN code');return}const c=checkContact();if(!c)return;
+   const items=cart.reduce((s,i)=>s+i.q,0);cart=[];save();renderCart();
+   addBooking({icon:'📦',title:`Grocery order (${items} items)`,detail:`Delivery to ${$('#oAddr').value.trim()} · ${$('#oPay').value}`,amount:t.total})};
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-close]');if(!t)return;const d=t.dataset;
+  if(d.tab)go(d.tab);
+  else if(d.add)addCart(d.add);
+  else if(d.inc){cart[+d.inc].q++;save();renderCart()}
+  else if(d.dec){const k=+d.dec;if(--cart[k].q<1)cart.splice(k,1);save();renderCart()}
+  else if(d.hotel)hotelModal(d.hotel);
+  else if(d.bus)busModal(d);
+  else if(d.service)serviceModal(d.service);
+  else if(d.recharge)rechargeModal(d.recharge);
+  else if(d.cancel){bookings.splice(+d.cancel,1);save();renderBookings();toast('Booking cancelled')}
+  else if('close' in d)closeAll();
+  else if(t.id==='checkout')checkoutModal();
+});
+$('#ov').onclick=closeAll;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('#cartBtn').onclick=()=>{renderCart();open($('#cartD'))};
+$('#bookBtn').onclick=()=>{renderBookings();open($('#bookD'))};
+$('#q').oninput=e=>{query=e.target.value.trim().toLowerCase();if(tab==='home'&&query)tab='grocery',renderTabs();render()};
+$('#themeBtn').onclick=()=>{const l=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=l?'light':'dark';ls.set('sg_theme',l?'light':'dark')};
+document.documentElement.dataset.theme=ls.get('sg_theme','dark');
+$('#yr').textContent=new Date().getFullYear();
+renderTabs();render();save();
+</script>
+</body>
+</html>
