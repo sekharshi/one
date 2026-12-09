@@ -5,10 +5,3 @@ public class Main {
     }
 }
 • Class Declaration (public class Main). Every Java application starts inside a class, and the file name must match this name (Main.java).
-• 
-java
-import java.util.Scanner;
-
-public class InputExample {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
